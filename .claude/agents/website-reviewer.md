@@ -21,7 +21,8 @@ Flag product claims the project context cannot support. Facts about the app toda
 - Speed: in our benchmarks the final translation usually appears in under a second after the key is released.
 - Listening to Discord audio (planned) will need Windows 11.
 - Speech goes to outside providers (Soniox and DeepL by default). The app does not save audio. Transcripts are kept out of logs unless the user turns that on.
-- Not available yet: translating teammates' incoming voice or Discord audio, spoken translations heard by teammates, more language pairs, a one-click installer and auto-updates. Teammates never receive subtitles from your copy of Overcomms.
+- In testing (built, not yet confirmed working; copy must say "in testing", never "available" or "working now"): translating teammates' voice from Discord into live subtitles on your screen. It is the main selling point and leads the page. Needs Windows 11.
+- Not available yet: spoken translations heard by teammates, more language pairs, a one-click installer and auto-updates. Teammates never receive subtitles from your copy of Overcomms.
 - Games: tested in Arma Reforger first; Counter-Strike is next on the list but is not promised to work.
 - No prices are decided. There are no verified usage statistics or testimonials.
 - The waitlist is currently a Discord server, not an email form.
