@@ -27,6 +27,7 @@
 @font-face {  font-family: 'Archivo';  font-style: normal;  font-display: swap;  font-weight: 800;  src:url(fonts/archivo-latin-800-normal.woff2) format('woff2');  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
 :root{color-scheme:dark;--bg:#0b0b0d;--panel:#141519;--line:#25272e;--ink:#f3f4f6;--dim:#a4a8b3;--blue:#3d8bff;--blue2:#0057b7;--yel:#ffd500}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -66,9 +67,13 @@ nav .btn{min-height:40px;padding:0 16px}
 .scene{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:16/10;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px #2a2d35}
 .scene svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .sub{position:absolute;left:50%;bottom:9%;transform:translateX(-50%);width:min(82%,520px);background:rgba(8,9,12,.78);border-radius:12px;padding:12px 16px;box-shadow:0 0 0 1px rgba(255,255,255,.08)}
-.sub .src{font-size:clamp(12px,1.3vw,14px);color:#b8bcc6;margin:0}
-.sub .tr{font:700 clamp(15px,1.9vw,21px)/1.3 Inter,sans-serif;color:#fff;margin:.15em 0 0}
-.sub .lat{font-size:clamp(12px,1.3vw,14px);color:var(--yel);margin:.2em 0 0}
+.sub .dir{display:inline-block;font-size:13px;font-weight:600;color:#9cc3ff;margin:0 0 4px}
+.sub .src{font-size:clamp(13px,1.3vw,15px);color:#b8bcc6;margin:0;min-height:1.5em}
+.sub .tr{font:700 clamp(15px,1.9vw,21px)/1.3 Inter,sans-serif;color:#fff;margin:.15em 0 0;min-height:1.3em;transition:opacity .35s}
+.sub .lat{font-size:clamp(12px,1.3vw,14px);color:var(--yel);margin:.2em 0 0;min-height:1.4em;transition:opacity .35s}
+.sub .tr.off,.sub .lat.off{opacity:0}
+.sub{transition:opacity .4s}.sub.off{opacity:0}
+.ptt{transition:opacity .25s}.ptt.idle{opacity:.45}.ptt.idle i{animation:none;background:#6b6f7a}
 .ptt{position:absolute;top:5%;right:4%;display:flex;align-items:center;gap:8px;background:rgba(8,9,12,.72);padding:6px 12px;border-radius:99px;font-size:13px;font-weight:600}
 .ptt i{width:9px;height:9px;border-radius:50%;background:#ff4d4d;box-shadow:0 0 0 0 rgba(255,77,77,.6);animation:pulse 1.6s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 8px rgba(255,77,77,0)}100%{box-shadow:0 0 0 0 rgba(255,77,77,0)}}
@@ -98,12 +103,18 @@ nav .btn{min-height:40px;padding:0 16px}
 
 /* features */
 .feat{background:#101115;border-block:1px solid var(--line)}
-.fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border-radius:16px;overflow:hidden;margin-top:40px;border:1px solid var(--line)}
-.fgrid div{background:#101115;padding:26px}
-.fgrid p{color:var(--dim);margin:.4em 0 0;font-size:15px}
-.fgrid .tag{margin-bottom:12px}
-@media(max-width:960px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.fgrid{grid-template-columns:minmax(0,1fr)}}
+.nn{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);margin-top:44px}
+.nn h3.col{font-size:22px;margin:0 0 6px;display:flex;align-items:center;gap:10px}
+.nn h3.col::before{content:"";width:10px;height:10px;border-radius:50%;background:#4ade80}
+.nn .next h3.col::before{background:var(--yel)}
+.nn ul{list-style:none;margin:0;padding:0}
+.nn li{padding:18px 0;border-top:1px solid var(--line)}
+.nn li b{display:block;font:700 18px/1.3 Archivo,Inter,sans-serif}
+.nn li span{display:block;color:var(--dim);font-size:15px;margin-top:4px}
+.nn .now ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
+.nn .next{border-left:1px solid var(--line);padding-left:clamp(20px,3vw,40px)}
+@media(max-width:860px){.nn{grid-template-columns:minmax(0,1fr)}.nn .next{border-left:0;padding-left:0}}
+@media(max-width:600px){.nn .now ul{grid-template-columns:minmax(0,1fr)}}
 
 /* milsim */
 .mil .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
@@ -218,11 +229,12 @@ footer .legal{grid-column:1/-1;max-width:none;border-top:1px solid var(--line);p
         <g fill="rgba(255,255,255,.7)" font-family="Inter,sans-serif" font-size="14" text-anchor="end"><text x="770" y="478">30 / 30</text></g>
       </svg>
       <span class="note">Example</span>
-      <span class="ptt"><i></i>Push-to-talk</span>
-      <div class="sub">
-        <p class="src">Contact, two hundred metres north.</p>
-        <p class="tr" lang="uk">Контакт, двісті метрів на північ.</p>
-        <p class="lat">Kontakt, dvisti metriv na pivnich.</p>
+      <span class="ptt" id="ptt" aria-hidden="true"><i></i>Push-to-talk</span>
+      <div class="sub" id="sub" aria-hidden="true">
+        <p class="dir" id="sdir">English → Ukrainian</p>
+        <p class="src" id="ssrc">Contact, two hundred metres north.</p>
+        <p class="tr" id="str" lang="uk">Контакт, двісті метрів на північ.</p>
+        <p class="lat" id="slat">Kontakt, dvisti metriv na pivnich.</p>
       </div>
     </div>
   </div>
@@ -256,7 +268,10 @@ footer .legal{grid-column:1/-1;max-width:none;border-top:1px solid var(--line);p
   <div class="wrap">
     <h2>Made for comms, not for meetings</h2>
     <p class="lede">Short, fast radio calls with military words in them. That is what Overcomms is tuned for.</p>
-    <div class="fgrid" id="fgrid"></div>
+    <div class="nn">
+      <div class="now"><h3 class="col">Working now, in early access</h3><ul id="fnow"></ul></div>
+      <div class="next"><h3 class="col">Coming next</h3><ul id="fnext"></ul></div>
+    </div>
   </div>
 </section>
 
@@ -307,7 +322,7 @@ footer .legal{grid-column:1/-1;max-width:none;border-top:1px solid var(--line);p
           <label for="lang">Language 1
           <select id="lang" name="LANGUAGE">
             <option value="en" selected>English</option>
-            <option value="uk">UA</option>
+            <option value="uk">Ukrainian</option>
             <option value="fr">French</option>
             <option value="de">German</option>
             <option value="pl">Polish</option>
@@ -320,7 +335,7 @@ footer .legal{grid-column:1/-1;max-width:none;border-top:1px solid var(--line);p
           <label for="want">Language 2
           <select id="want" name="WANT_LANGUAGE">
             <option value="en">English</option>
-            <option value="uk" selected>UA</option>
+            <option value="uk" selected>Ukrainian</option>
             <option value="fr">French</option>
             <option value="de">German</option>
             <option value="pl">Polish</option>
@@ -331,6 +346,9 @@ footer .legal{grid-column:1/-1;max-width:none;border-top:1px solid var(--line);p
           </label>
         </div>
         <p class="hint" id="pairnote" aria-live="polite"></p>
+        <label for="otherlang" id="otherwrap" hidden>Which other language? <span style="font-weight:400;color:var(--dim)">(optional)</span>
+          <input id="otherlang" name="OTHER_LANGUAGE" type="text" autocomplete="off" maxlength="60" placeholder="e.g. Portuguese, Turkish, Czech…">
+        </label>
       </fieldset>
       <label for="game"><span>Main game <span style="font-weight:400;color:var(--dim)">(optional)</span></span>
         <input id="game" name="GAME" type="text" autocomplete="off" placeholder="Arma Reforger, Counter-Strike 2, Squad…">
@@ -400,8 +418,39 @@ footer .legal{grid-column:1/-1;max-width:none;border-top:1px solid var(--line);p
     ["soon","A voice on comms","Your translated line spoken out loud, so players who are not reading the screen still hear you."],
     ["soon","One-click installer and updates","A single installer with a short setup wizard, and updates that install themselves."]
   ];
-  document.getElementById("fgrid").innerHTML = feats.map(([s,t,d]) =>
-    `<div><span class="tag${s==="soon"?" soon":""}">${s==="soon"?"Coming soon":"In testing now"}</span><h3>${t}</h3><p>${d}</p></div>`).join("");
+  const li = ([, t, d]) => `<li><b>${t}</b><span>${d}</span></li>`;
+  document.getElementById("fnow").innerHTML = feats.filter(f => f[0] === "now").map(li).join("");
+  document.getElementById("fnext").innerHTML = feats.filter(f => f[0] === "soon").map(li).join("");
+
+  // Hero demo: a subtitle appears as if someone is speaking, then cycles through example lines.
+  const demo = [
+    ["English → Ukrainian", "Contact, two hundred metres north.", "Контакт, двісті метрів на північ.", "Kontakt, dvisti metriv na pivnich.", "uk"],
+    ["Ukrainian → English", "Ворожа техніка, схід.", "Enemy vehicle, east.", "", "en"],
+    ["English → Ukrainian", "Need a medic.", "Потрібен медик.", "Potriben medyk.", "uk"],
+    ["Ukrainian → English", "Рухаюся до лісосмуги.", "Moving to the treeline.", "", "en"],
+    ["More languages coming soon", "Je recharge.", "Reloading.", "", "en"]
+  ];
+  const $ = id => document.getElementById(id);
+  const ptt = $("ptt"), sub = $("sub"), sdir = $("sdir"), ssrc = $("ssrc"), str = $("str"), slat = $("slat");
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const visible = () => new Promise(r => document.hidden ? document.addEventListener("visibilitychange", function f() { if (!document.hidden) { document.removeEventListener("visibilitychange", f); r(); } }) : r());
+  async function play() {
+    for (let i = 1; ; i = (i + 1) % demo.length) {
+      await wait(3600); await visible();
+      sub.classList.add("off"); await wait(450);
+      const [dir, src, tr, lat, lang] = demo[i];
+      sdir.textContent = dir; ssrc.textContent = ""; str.textContent = tr; str.lang = lang; slat.textContent = lat;
+      str.classList.add("off"); slat.classList.add("off");
+      sub.classList.remove("off"); ptt.classList.remove("idle");
+      ssrc.lang = lang === "uk" ? "en" : (i === demo.length - 1 ? "fr" : "uk");
+      for (const w of src.split(" ")) { ssrc.textContent += (ssrc.textContent ? " " : "") + w; await wait(230); }
+      await wait(250); ptt.classList.add("idle");
+      await wait(450); str.classList.remove("off");
+      await wait(250); slat.classList.remove("off");
+    }
+  }
+  if (!still) play();
 
   const book = [
     ["Reloading.","Перезаряджаю.","Perezariadzhaiu."],
@@ -436,7 +485,11 @@ footer .legal{grid-column:1/-1;max-width:none;border-top:1px solid var(--line);p
     pn.textContent = `${name(la)} ↔ ${name(lb)}: ` + (now ? "works today in early access." : "coming soon. Your vote helps us pick the next pair.");
     pn.className = "hint";
   };
-  la.addEventListener("change", showPair); lb.addEventListener("change", showPair); showPair();
+  const ow = document.getElementById("otherwrap");
+  const showOther = () => { ow.hidden = !(la.value === "other" || lb.value === "other"); };
+  la.addEventListener("change", showPair); lb.addEventListener("change", showPair);
+  la.addEventListener("change", showOther); lb.addEventListener("change", showOther);
+  showPair(); showOther();
 
   const form = document.getElementById("wl"), msg = document.getElementById("msg"), go = document.getElementById("go");
   const say = (t, c) => { msg.textContent = t; msg.className = c; };
@@ -452,7 +505,7 @@ footer .legal{grid-column:1/-1;max-width:none;border-top:1px solid var(--line);p
     try {
       await fetch(WAITLIST_ACTION, { method: "POST", mode: "no-cors", body: new FormData(form) });
       say("You are on the list. Check your inbox to confirm your email.", "ok");
-      form.reset(); showPair();
+      form.reset(); showPair(); showOther();
     } catch { say("That did not go through. Please try again, or email hello@overcomms.com.", "err"); }
     finally { go.disabled = false; }
   });
