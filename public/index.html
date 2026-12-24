@@ -126,6 +126,10 @@ input[type=email],select,input[type=text]{font:16px Inter,sans-serif;min-height:
 input:focus,select:focus{border-color:var(--blue);outline:none;box-shadow:0 0 0 3px rgba(61,139,255,.35)}
 .check{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;color:var(--dim)}
 .check input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--blue)}
+.join{background:#0b0b0d;border-radius:18px;padding:clamp(20px,3vw,32px);box-shadow:0 24px 60px rgba(0,0,0,.35);display:grid;gap:14px}
+.join h3{font-size:24px;margin:0}
+.join ul{margin:0;padding-left:20px;color:#d4d6dc;display:grid;gap:6px}
+.join .btn{justify-self:start}
 fieldset.pair{border:0;margin:0;padding:0;display:grid;gap:8px}
 fieldset.pair legend{font-weight:600;font-size:15px;padding:0}
 .hint{margin:0;font-size:14px;color:var(--dim)}
@@ -167,7 +171,7 @@ footer .legal{grid-column:1/-1;max-width:none;border-top:1px solid var(--line);p
       <li><a href="#units">For milsim units</a></li>
       <li><a href="#faq">FAQ</a></li>
     </ul>
-    <a class="btn pri" href="#waitlist">Join the waitlist</a>
+    <a class="btn pri" href="#waitlist">Join the Discord</a>
   </div>
 </nav>
 
@@ -178,7 +182,7 @@ footer .legal{grid-column:1/-1;max-width:none;border-top:1px solid var(--line);p
       <h1 style="margin-top:18px">Talk to any squad, whatever language they speak.</h1>
       <p class="lede">Overcomms translates voice chat in real time and shows it as subtitles over your game. Hold your push-to-talk key, speak, and your teammates read it in their language, and you pick up their words as you play. We are starting with English and Ukrainian, with more languages on the way.</p>
       <div class="cta">
-        <a class="btn pri" href="#waitlist">Join the waitlist</a>
+        <a class="btn pri" href="#waitlist">Join the Discord</a>
         <a class="btn sec" href="#how">See how it works</a>
       </div>
       <small>Started in a mixed English and Ukrainian Arma Reforger squad. Made for every lobby with a language barrier.</small>
@@ -265,7 +269,7 @@ footer .legal{grid-column:1/-1;max-width:none;border-top:1px solid var(--line);p
         <li><strong>Low running cost.</strong> <span>Speech is only sent while the key is held, so a full op costs cents, not euros.</span></li>
         <li><strong>Unit plans with pooled hours.</strong> <span class="tag soon">Coming soon</span></li>
       </ul>
-      <p style="margin-top:24px">Running a unit and want to try it in a training night? Write to <a href="mailto:hello@overcomms.com">hello@overcomms.com</a> (hello@overcomms.com).</p>
+      <p style="margin-top:24px">Running a unit and want to try it in a training night? Write to <a href="mailto:hello@overcomms.com">hello@overcomms.com</a>.</p>
     </div>
     <div class="card" aria-label="Example phrasebook">
       <h3>Phrasebook, after one training night</h3>
@@ -279,63 +283,19 @@ footer .legal{grid-column:1/-1;max-width:none;border-top:1px solid var(--line);p
   <div class="wrap">
     <div>
       <h2>Get early access</h2>
-      <p class="lede" style="color:#d6e4ff">Overcomms is in private testing with a real squad right now. Join the list and we will invite players and units in small groups, starting with Windows 10 and 11.</p>
-      <p>One email when your invite is ready, and short updates when big features land. No spam, and you can leave any time.</p>
+      <p class="lede" style="color:#d6e4ff">Overcomms is in private testing with a real squad right now. Early access invites go out on our Discord first, in small groups, starting with Windows 10 and 11.</p>
+      <p>Prefer email? Write to <a href="mailto:hello@overcomms.com" style="color:#fff">hello@overcomms.com</a>.</p>
     </div>
-    <form id="wl" novalidate>
-      <label for="email">Email
-        <input id="email" name="EMAIL" type="email" autocomplete="email" required placeholder="you@example.com">
-      </label>
-      <label for="role">I am
-        <select id="role" name="ROLE">
-          <option value="player">A player</option>
-          <option value="unit">A unit or clan leader</option>
-          <option value="creator">A streamer or content creator</option>
-          <option value="other">Something else</option>
-        </select>
-      </label>
-      <fieldset class="pair">
-        <legend>Your language pair</legend>
-        <p class="hint">Pick the two languages you want translated back and forth.</p>
-        <div class="two">
-          <label for="lang">Language 1
-          <select id="lang" name="LANGUAGE">
-            <option value="en" selected>English</option>
-            <option value="uk">UA</option>
-            <option value="fr">French</option>
-            <option value="de">German</option>
-            <option value="pl">Polish</option>
-            <option value="ru">Russian</option>
-            <option value="es">Spanish</option>
-            <option value="other">Another language</option>
-          </select>
-          </label>
-          <span class="swap" aria-hidden="true">↔</span>
-          <label for="want">Language 2
-          <select id="want" name="WANT_LANGUAGE">
-            <option value="en">English</option>
-            <option value="uk" selected>UA</option>
-            <option value="fr">French</option>
-            <option value="de">German</option>
-            <option value="pl">Polish</option>
-            <option value="ru">Russian</option>
-            <option value="es">Spanish</option>
-            <option value="other">Another language</option>
-          </select>
-          </label>
-        </div>
-        <p class="hint" id="pairnote" aria-live="polite"></p>
-      </fieldset>
-      <label for="game"><span>Main game <span style="font-weight:400;color:var(--dim)">(optional)</span></span>
-        <input id="game" name="GAME" type="text" placeholder="Arma Reforger, Counter-Strike 2, Squad…">
-      </label>
-      <input class="hp" id="hp" name="email_address_check" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <label class="check" for="consent"><input id="consent" name="OPT_IN" type="checkbox" value="1" required>
-        <span>I agree to receive emails from Overcomms about early access. I can unsubscribe any time. See the privacy note in the FAQ.</span>
-      </label>
-      <button class="btn pri" id="go" type="submit">Join the waitlist</button>
-      <p id="msg" role="status" aria-live="polite"></p>
-    </form>
+    <div class="join">
+      <h3>Join the Overcomms Discord</h3>
+      <ul>
+        <li>Be first in line for early access invites</li>
+        <li>Vote for the next language pair and game</li>
+        <li>Talk to the developer and follow progress</li>
+      </ul>
+      <a class="btn pri" id="discord" href="__DISCORD_INVITE__">Join the Discord</a>
+      <p class="hint">Opens Discord. We do not collect anything on this site.</p>
+    </div>
   </div>
 </section>
 
@@ -354,7 +314,7 @@ footer .legal{grid-column:1/-1;max-width:none;border-top:1px solid var(--line);p
     </div>
     <div>
       <h3>Product</h3>
-      <ul><li><a href="#how">How it works</a></li><li><a href="#features">Features</a></li><li><a href="#units">For milsim units</a></li><li><a href="#waitlist">Waitlist</a></li></ul>
+      <ul><li><a href="#how">How it works</a></li><li><a href="#features">Features</a></li><li><a href="#units">For milsim units</a></li><li><a href="#waitlist">Early access</a></li></ul>
     </div>
     <div>
       <h3>Contact</h3>
@@ -370,9 +330,7 @@ footer .legal{grid-column:1/-1;max-width:none;border-top:1px solid var(--line);p
 
 <script>
 {
-  // Paste the Brevo form URL here when the waitlist is set up (see setup guide). Empty = preview mode.
-  const WAITLIST_ACTION = "";
-
+  
   const pairs = [["English ↔ UA",1],["English ↔ French"],["English ↔ German"],["English ↔ Polish"],["English ↔ Russian"],["English ↔ Spanish"],["Any two languages"]];
   document.getElementById("pairs").innerHTML = pairs.map(([p,on]) => `<span class="${on?"on":""}">${p}</span>`).join("") + '<small>Blue works today. The rest are coming soon.</small>';
   const lobs = [
@@ -408,48 +366,18 @@ footer .legal{grid-column:1/-1;max-width:none;border-top:1px solid var(--line);p
     `<div class="row"><em>${en}</em><span><strong lang="uk">${ua}</strong><small>${lat}</small></span></div>`).join("");
 
   const qs = [
-    ["Is it available now?","Overcomms is in private testing on Windows with a real English and Ukrainian squad. Join the waitlist and we will invite people in small groups as it gets more stable."],
-    ["Which languages does it support?","Overcomms is built for every language. English and Ukrainian (shown as UA) are the first pair and work today, in both directions. More pairs are coming, starting with the languages players run into most on European servers, such as French, German, Polish, Russian and Spanish. When you join the waitlist, pick the two languages you want translated back and forth."],
+    ["Is it available now?","Overcomms is in private testing on Windows with a real English and Ukrainian squad. Join our Discord and we will invite people in small groups as it gets more stable."],
+    ["Which languages does it support?","Overcomms is built for every language. English and Ukrainian (shown as UA) are the first pair and work today, in both directions. More pairs are coming, starting with the languages players run into most on European servers, such as French, German, Polish, Russian and Spanish. Tell us on our Discord which two languages you need."],
     ["Which games does it work with?","Overcomms is not tied to one game. The subtitles sit on top of games running in borderless or windowed mode, and it works with any voice app because it uses your own microphone and key. We are testing it in Arma Reforger first. Competitive shooters like Counter-Strike are next on our list, and we will say so here once we have tested them properly."],
     ["Do I need Discord bots, virtual audio cables or other software?","No. Subtitles need nothing else installed. Our aim is to keep it that way as voice playback arrives."],
     ["Can my teammates hear the translation?","Not yet. Today your translated line appears as a subtitle on your screen, so you can read it out or share it. Listening to your squad and speaking translations on comms are the next two features we are building."],
     ["How fast is it?","In our tests the final translation usually appears within about half a second to one second after you let go of the key. First words show while you are still talking."],
     ["What does it cost?","Pricing is not final. Because Overcomms only sends speech while your key is held, running costs are a few cents per hour of talking, and we want prices to stay low for players and units."],
-    ["What happens to my voice?","While you hold the key, your audio is streamed to our speech and translation providers to produce the text, and nothing is kept by Overcomms. The phrasebook is stored only on your PC. If you join the waitlist we store your email and answers to send you your invite, and you can ask us to delete them at hello@overcomms.com."],
+    ["What happens to my voice?","While you hold the key, your audio is streamed to our speech and translation providers to produce the text, and nothing is kept by Overcomms. The phrasebook is stored only on your PC. This website collects no personal data and sets no cookies. If you join our Discord, Discord's own privacy policy applies."],
     ["Is there a Mac version?","Not yet. Overcomms is Windows-first because that is where PC games run. A Mac version is something we will look at later."]
   ];
   document.getElementById("qs").innerHTML = qs.map(([q,a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("");
 
-  const la = document.getElementById("lang"), lb = document.getElementById("want"), pn = document.getElementById("pairnote");
-  const name = el => el.options[el.selectedIndex].text;
-  const live = ["en|uk","uk|en"];
-  const pairOk = () => la.value !== lb.value || la.value === "other";
-  const showPair = () => {
-    if (!pairOk()) { pn.textContent = "Pick two different languages."; pn.className = "hint err"; return; }
-    const now = live.includes(la.value + "|" + lb.value);
-    pn.textContent = `${name(la)} ↔ ${name(lb)}: ` + (now ? "works today in early access." : "coming soon. Your vote helps us pick the next pair.");
-    pn.className = "hint";
-  };
-  la.addEventListener("change", showPair); lb.addEventListener("change", showPair); showPair();
-
-  const form = document.getElementById("wl"), msg = document.getElementById("msg"), go = document.getElementById("go");
-  const say = (t, c) => { msg.textContent = t; msg.className = c; };
-  form.addEventListener("submit", async e => {
-    e.preventDefault();
-    const email = document.getElementById("email");
-    if (!email.value || !email.checkValidity()) { say("Please enter a valid email address.", "err"); email.focus(); return; }
-    if (!document.getElementById("consent").checked) { say("Please tick the box so we are allowed to email you.", "err"); return; }
-    if (!pairOk()) { showPair(); lb.focus(); return; }
-    if (document.getElementById("hp").value) return;
-    if (!WAITLIST_ACTION) { say("Preview only: the waitlist is not connected yet, so nothing was sent.", "ok"); return; }
-    go.disabled = true;
-    try {
-      await fetch(WAITLIST_ACTION, { method: "POST", mode: "no-cors", body: new FormData(form) });
-      say("You are on the list. Check your inbox to confirm your email.", "ok");
-      form.reset(); showPair();
-    } catch { say("That did not go through. Please try again, or email hello@overcomms.com.", "err"); }
-    finally { go.disabled = false; }
-  });
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
