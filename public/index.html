@@ -147,7 +147,7 @@ details[open] summary::after{content:"−"}
 details p{color:var(--dim)}
 
 footer{border-top:1px solid var(--line);padding-block:44px;color:var(--dim);font-size:14px}
-footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:28px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:28px}
 footer a{color:var(--ink);text-decoration:none}footer a:hover{color:var(--blue)}
 footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 footer h3{font-size:15px;color:var(--ink)}
@@ -331,7 +331,7 @@ footer .legal{grid-column:1/-1;max-width:none;border-top:1px solid var(--line);p
       </label>
       <input class="hp" id="hp" name="email_address_check" tabindex="-1" autocomplete="off" aria-hidden="true">
       <label class="check" for="consent"><input id="consent" name="OPT_IN" type="checkbox" value="1" required>
-        <span>I agree to receive emails from Overcomms about early access. I can unsubscribe any time. See the privacy note in the FAQ.</span>
+        <span>I am 16 or older and agree to receive emails from Overcomms about early access. I can unsubscribe any time. Read the <a href="privacy.html">privacy policy</a>.</span>
       </label>
       <button class="btn pri" id="go" type="submit">Join the waitlist</button>
       <p id="msg" role="status" aria-live="polite"></p>
@@ -363,6 +363,10 @@ footer .legal{grid-column:1/-1;max-width:none;border-top:1px solid var(--line);p
         <li><a href="https://www.linkedin.com/company/overcomms">LinkedIn</a></li>
         <li>@ovrcomms on social</li>
       </ul>
+    </div>
+    <div>
+      <h3>Legal</h3>
+      <ul><li><a href="privacy.html">Privacy policy</a></li><li><a href="legal.html">Legal notice</a></li></ul>
     </div>
     <p class="legal">© 2026 Overcomms. Arma Reforger and DayZ are trademarks of Bohemia Interactive. Counter-Strike is a trademark of Valve Corporation. Discord is a trademark of Discord Inc. Other game names are trademarks of their owners. Overcomms is not affiliated with or endorsed by any of them.</p>
   </div>
@@ -415,7 +419,7 @@ footer .legal{grid-column:1/-1;max-width:none;border-top:1px solid var(--line);p
     ["Can my teammates hear the translation?","Not yet. Today your translated line appears as a subtitle on your screen, so you can read it out or share it. Listening to your squad and speaking translations on comms are the next two features we are building."],
     ["How fast is it?","In our tests the final translation usually appears within about half a second to one second after you let go of the key. First words show while you are still talking."],
     ["What does it cost?","Pricing is not final. Because Overcomms only sends speech while your key is held, running costs are a few cents per hour of talking, and we want prices to stay low for players and units."],
-    ["What happens to my voice?","While you hold the key, your audio is streamed to our speech and translation providers to produce the text, and nothing is kept by Overcomms. The phrasebook is stored only on your PC. If you join the waitlist we store your email and answers to send you your invite, and you can ask us to delete them at hello@overcomms.com."],
+    ["What happens to my voice?","While you hold the key, your audio is streamed to our speech and translation providers to produce the text, and nothing is kept by Overcomms. The phrasebook is stored only on your PC. If you join the waitlist we store your email and answers to send you your invite, and you can ask us to delete them at hello@overcomms.com. Details are in our privacy policy."],
     ["Is there a Mac version?","Not yet. Overcomms is Windows-first because that is where PC games run. A Mac version is something we will look at later."]
   ];
   document.getElementById("qs").innerHTML = qs.map(([q,a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("");
