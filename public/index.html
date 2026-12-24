@@ -201,9 +201,9 @@ footer .legal{grid-column:1/-1;max-width:none;border-top:1px solid var(--line);p
 <header class="hero" id="top">
   <div class="wrap">
     <div>
-      <span class="tag">Windows early access · English ↔ Ukrainian</span>
+      <span class="tag">Windows · English ↔ Ukrainian · Teammate translation in testing</span>
       <h1 style="margin-top:18px"><span class="nw">Different languages.</span> <span class="nw">Same squad.</span></h1>
-      <p class="lede">Translate your callouts without leaving the game. Overcomms turns your voice into on-screen translations, complete with pronunciation guidance.</p>
+      <p class="lede">Hear your teammates in your language. We’re testing live translated subtitles for your squad’s Discord voice chat now. Today, hold push-to-talk and Overcomms translates your own callouts over your game, with pronunciation guidance.</p>
       <div class="cta">
         <a class="btn pri" href="#waitlist">Join the waitlist</a>
         <a class="btn sec" href="#how">See how it works</a>
@@ -211,7 +211,7 @@ footer .legal{grid-column:1/-1;max-width:none;border-top:1px solid var(--line);p
       <small>Born in an English-Ukrainian Arma Reforger squad. Built for every multiplayer community.</small>
     </div>
 
-    <div class="scene" role="img" aria-label="Example: a game scene at dusk with an Overcomms subtitle showing what you said, its translation and a pronunciation line.">
+    <div class="scene" role="img" aria-label="Example: a game scene at dusk with Overcomms subtitles. A teammate’s Ukrainian callout appears in English, and your English reply appears in Ukrainian with a pronunciation line.">
       <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <defs>
           <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1a33"/><stop offset=".62" stop-color="#3a4f7a"/><stop offset="1" stop-color="#d98a5a"/></linearGradient>
@@ -239,12 +239,12 @@ footer .legal{grid-column:1/-1;max-width:none;border-top:1px solid var(--line);p
         <g fill="rgba(255,255,255,.7)" font-family="Inter,sans-serif" font-size="14" text-anchor="end"><text x="770" y="478">30 / 30</text></g>
       </svg>
       <span class="note">Example</span>
-      <span class="ptt" id="ptt" aria-hidden="true"><i></i>Push-to-talk</span>
+      <span class="ptt" id="ptt" aria-hidden="true"><i></i><span id="pttl">Teammate speaking</span></span>
       <div class="sub" id="sub" aria-hidden="true">
-        <p class="dir" id="sdir">Your English → Ukrainian</p>
-        <p class="src" id="ssrc">Contact, two hundred metres north.</p>
-        <p class="tr" id="str" lang="uk">Контакт, двісті метрів на північ.</p>
-        <p class="lat" id="slat">Kontakt, dvisti metriv na pivnich.</p>
+        <p class="dir" id="sdir">Teammate (in testing): Ukrainian → English</p>
+        <p class="src" id="ssrc" lang="uk">Контакт, двісті метрів на північ.</p>
+        <p class="tr" id="str" lang="en">Contact, two hundred metres north.</p>
+        <p class="lat" id="slat"></p>
       </div>
     </div>
   </div>
@@ -269,7 +269,7 @@ footer .legal{grid-column:1/-1;max-width:none;border-top:1px solid var(--line);p
       <div class="step"><b>3</b><h3>Read and communicate</h3><p>See the translation over your game, with pronunciation guidance to help you say it out loud.</p></div>
     </div>
     <div class="flow" aria-label="How a sentence travels">
-      <span>Your voice</span>→<span>Speech to text</span>→<span>Translation</span>→<span>Subtitle on your screen</span>→<span class="tag soon" style="border:0">Spoken translation for teammates: planned</span>
+      <span>Your voice</span>→<span>Speech to text</span>→<span>Translation</span>→<span>Subtitle on your screen</span>→<span class="tag soon" style="border:0">Spoken translation for teammates: planned</span><span class="tag soon" style="border:0">Teammate subtitles: in testing</span>
     </div>
   </div>
 </section>
@@ -375,7 +375,7 @@ footer .legal{grid-column:1/-1;max-width:none;border-top:1px solid var(--line);p
     ["now","Your own push-to-talk key","Bind any key or mouse button. Overcomms only listens while it’s held, so it won’t translate the room."],
     ["now","Custom terms and slang","A built-in glossary handles radio slang like 300 for wounded. Add your squad’s own callsigns and terms."],
     ["now","Phrasebook and history","Every line you say is saved with its translation. Search it, star favourites and export them to practise."],
-    ["soon","Hear your teammates translated","Overcomms will listen to Discord voice chat and subtitle what your squad says, in your language."],
+    ["soon","Hear your teammates translated (in testing)","Overcomms listens to Discord voice chat and subtitles what your squad says, in your language. Needs Windows 11."],
     ["soon","Spoken translations","Your translated line read out loud on comms, for teammates who aren’t watching a screen."],
     ["soon","More language pairs","More languages after English and Ukrainian, chosen by what waitlist members ask for."],
     ["soon","One-click install and updates","A single installer with a short setup wizard, and updates that install themselves."]
@@ -386,11 +386,11 @@ footer .legal{grid-column:1/-1;max-width:none;border-top:1px solid var(--line);p
 
   // Hero demo: a subtitle appears as if someone is speaking, then cycles through example lines.
   const demo = [
-    ["Your English → Ukrainian", "Contact, two hundred metres north.", "Контакт, двісті метрів на північ.", "Kontakt, dvisti metriv na pivnich.", "uk"],
-    ["Your Ukrainian → English", "Ворожа техніка, схід.", "Enemy vehicle, east.", "", "en"],
-    ["Your English → Ukrainian", "Need a medic.", "Потрібен медик.", "Potriben medyk.", "uk"],
-    ["Your Ukrainian → English", "Рухаюся до лісосмуги.", "Moving to the treeline.", "", "en"],
-    ["More language pairs planned", "Je recharge.", "Reloading.", "", "en"]
+    ["Teammate (in testing): Ukrainian → English", "Контакт, двісті метрів на північ.", "Contact, two hundred metres north.", "", "en", "in"],
+    ["You reply: English → Ukrainian", "Copy, moving up.", "Зрозумів, висуваюся.", "Zrozumiv, vysuvaiusia.", "uk", "out"],
+    ["Teammate (in testing): Ukrainian → English", "Ворожа техніка, схід.", "Enemy vehicle, east.", "", "en", "in"],
+    ["You reply: English → Ukrainian", "Need a medic.", "Потрібен медик.", "Potriben medyk.", "uk", "out"],
+    ["Teammate (in testing): Ukrainian → English", "Рухаюся до лісосмуги.", "Moving to the treeline.", "", "en", "in"]
   ];
   const $ = id => document.getElementById(id);
   const ptt = $("ptt"), sub = $("sub"), sdir = $("sdir"), ssrc = $("ssrc"), str = $("str"), slat = $("slat");
@@ -401,11 +401,12 @@ footer .legal{grid-column:1/-1;max-width:none;border-top:1px solid var(--line);p
     for (let i = 1; ; i = (i + 1) % demo.length) {
       await wait(3600); await visible();
       sub.classList.add("off"); await wait(450);
-      const [dir, src, tr, lat, lang] = demo[i];
+      const [dir, src, tr, lat, lang, way] = demo[i];
+      $("pttl").textContent = way === "in" ? "Teammate speaking" : "Push-to-talk";
       sdir.textContent = dir; ssrc.textContent = ""; str.textContent = tr; str.lang = lang; slat.textContent = lat;
       str.classList.add("off"); slat.classList.add("off");
       sub.classList.remove("off"); ptt.classList.remove("idle");
-      ssrc.lang = lang === "uk" ? "en" : (i === demo.length - 1 ? "fr" : "uk");
+      ssrc.lang = lang === "uk" ? "en" : "uk";
       for (const w of src.split(" ")) { ssrc.textContent += (ssrc.textContent ? " " : "") + w; await wait(230); }
       await wait(250); ptt.classList.add("idle");
       await wait(450); str.classList.remove("off");
@@ -429,12 +430,12 @@ footer .legal{grid-column:1/-1;max-width:none;border-top:1px solid var(--line);p
     ["Which languages does it support?","English and Ukrainian, in both directions. More language pairs are planned, and waitlist answers help us choose. We can’t promise every language."],
     ["Which games does it work with?","It isn’t tied to one game. Subtitles sit over games in borderless or windowed mode. We’re testing in Arma Reforger first, with Counter-Strike next on the list."],
     ["How does the translation work?","Hold your push-to-talk key and speak. Overcomms turns your speech into text, translates it, and shows the result on your screen with a pronunciation line."],
-    ["Do my teammates need Overcomms?","No. The translation appears on your screen, and you read it out on comms using the pronunciation guide. Teammates only need Overcomms to translate their own voice."],
-    ["Does it translate what my teammates say?","Not yet. Translating incoming voice chat, including Discord audio, is planned."],
+    ["Do my teammates need Overcomms?","No. Overcomms runs only on your PC and your squad talks as normal. Today it translates what you say. Translating what you hear is in testing."],
+    ["Does it translate what my teammates say?","That’s the main feature, and it’s in testing now. Overcomms listens to Discord voice chat on your PC and shows what your squad says as subtitles in your language. It needs Windows 11, and we’ll mark it as working once testing is done."],
     ["Can my teammates hear the translation?","Not yet. Spoken translations sent to your squad are planned. Today, you read the line out yourself."],
     ["How much will it cost?","Pricing isn’t decided yet. Waitlist members will hear first."],
-    ["What happens to my audio?","Overcomms only captures your microphone while you hold the key. That audio is sent to outside providers for speech recognition and translation (Soniox and DeepL by default), and their own terms apply there. The app doesn’t save audio on your PC. Your phrasebook is saved as text on your PC, and you can switch that off in settings. This website collects nothing, and Discord’s own privacy policy applies if you join our server."],
-    ["Does it work on Mac or Linux?","No, Overcomms is Windows only for now. Listening to Discord audio, when it arrives, will need Windows 11."]
+    ["What happens to my audio?","Today, Overcomms only captures your microphone while you hold the key. That audio is sent to outside providers for speech recognition and translation (Soniox and DeepL by default), and their own terms apply there. Teammate translation, once it’s ready, stays off until you switch it on. While it’s on, your squad’s Discord voice goes to the same providers, so let your squad know first. The app doesn’t save audio on your PC. Your phrasebook is saved as text on your PC, and you can switch that off in settings. This website collects nothing, and Discord’s own privacy policy applies if you join our server."],
+    ["Does it work on Mac or Linux?","No, Overcomms is Windows only for now. Teammate translation, when it’s ready, will need Windows 11."]
   ];
   document.getElementById("qs").innerHTML = qs.map(([q,a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("");
 
